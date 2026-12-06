@@ -1,0 +1,267 @@
+/*ROAM TASK HUD*/
+/* Task list shown down the left side while roaming. */
+.roam-hud {
+  position: absolute;
+  top: 60px;
+  left: 16px;
+  z-index: 10;
+  width: 210px;
+  border: 1px solid #33363c;
+  background: rgba(15, 17, 21, 0.88);
+}
+
+.roam-hud-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid #292c31;
+}
+
+.roam-hud-header strong {
+  color: var(--text-h);
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Running total of SpeedBucks banked this session. */
+.roam-hud-earned {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.roam-hud-list {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.roam-hud-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid #202329;
+  font-size: 11px;
+}
+
+.roam-hud-item:first-child {
+  border-top: none;
+}
+
+/* Completed tasks stay in the list but fade out. */
+.roam-hud-item.is-done {
+  color: #5f646d;
+  text-decoration: line-through;
+}
+
+.roam-hud-item-label {
+  flex: 1;
+}
+
+/* How many pickups of this type are left, e.g. 1/3. */
+.roam-hud-item-count {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.roam-hud-item-reward {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.roam-hud-item.is-done .roam-hud-item-reward {
+  color: #5f646d;
+}
+
+.roam-hud-empty {
+  padding: 10px 12px;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.roam-hud-error {
+  padding: 8px 12px;
+  border-top: 1px solid #292c31;
+  color: var(--danger);
+  font-size: 10px;
+}
+
+/* Brief popup when a pickup pays out. */
+.roam-toast {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  margin-top: 46px;
+  padding: 8px 16px;
+  border: 1px solid var(--gold);
+  background: rgba(15, 17, 21, 0.92);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Compact settings dropdown, anchored to the gear button on the right. */
+.settings-popover {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.settings-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid #383c43;
+  border-radius: 3px;
+  background: #202227;
+  color: #ffd43b;
+  font-size: 20px;
+}
+
+.settings-button:hover,
+.settings-button[aria-expanded='true'] {
+  border-color: #ffd43b;
+  background: #282b31;
+}
+
+.settings-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(250px, calc(100vw - 32px));
+  padding: 18px;
+  border: 1px solid #34373d;
+  border-radius: 4px;
+  background: rgba(15, 17, 21, 0.98);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+}
+
+.settings-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.settings-menu-header h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+}
+
+.settings-close-button {
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 1px solid #383c43;
+  background: transparent;
+  color: #8e939d;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.settings-close-button:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.audio-toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.audio-toggle strong,
+.audio-toggle small {
+  display: block;
+}
+
+.audio-toggle strong {
+  color: #f4f4f4;
+  font-size: 13px;
+}
+
+.audio-toggle small {
+  max-width: 160px;
+  margin-top: 4px;
+  color: #777d87;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.audio-toggle input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: #ffd43b;
+}
+
+.volume-setting {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.volume-setting strong,
+.volume-setting small {
+  display: block;
+}
+
+.volume-setting strong {
+  color: #f4f4f4;
+  font-size: 13px;
+}
+
+.volume-setting small {
+  max-width: 175px;
+  margin-top: 4px;
+  color: #777d87;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.volume-setting output {
+  color: #ffd43b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.volume-slider {
+  width: 100%;
+  margin: 10px 0 18px;
+  accent-color: #ffd43b;
+}
+
+.volume-slider:disabled {
+  opacity: 0.4;
+}
+
+.settings-home-button {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #383c43;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f4f4f4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.settings-home-button:hover {
+  border-color: #ffd43b;
+}

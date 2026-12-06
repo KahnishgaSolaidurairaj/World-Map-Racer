@@ -1,0 +1,81 @@
+:root {
+  /* Asphalt surfaces */
+  --asphalt: #14161a;
+  --asphalt-deep: #0b0c0e;
+  --panel: rgba(20, 22, 27, 0.9);
+  --field: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Track markings */
+  --line: #f2f5ff;
+  --line-dim: rgba(242, 245, 255, 0.35);
+
+  /* Racing palette */
+  --racing-red: #e10600;
+  --racing-red-hot: #ff2b1f;
+  --gold: #ffd23f; /* Speedbucks */
+  --signal: #2de2e6;
+  --danger: #ff6b81;
+
+  /* Text */
+  --text: #a7aebc;
+  --text-h: #f2f5ff;
+  --text-dim: #6e7687;
+
+  --shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.85);
+
+  --display: 'Orbitron', 'Impact', 'Haettenschweiler', system-ui, sans-serif;
+  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Consolas, monospace;
+
+  font: 16px/1.5 var(--sans);
+  color-scheme: dark;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--asphalt-deep);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--text-h);
+  font-family: var(--display);
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

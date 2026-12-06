@@ -1,0 +1,357 @@
+/*WEATHER PANEL POP-UP*/
+.game-panel-controls {
+  position: static;
+  display: flex;
+  gap: 8px;
+}
+
+.game-panel-toggle {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #383c43;
+  border-radius: 3px;
+  background: rgba(12, 14, 18, 0.97);
+  color: #f4f4f4;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.game-panel-toggle:hover,
+.game-panel-toggle[aria-expanded='true'] {
+  border-color: #ff2929;
+  color: #ff6b6b;
+}
+
+.weather-toggle-button svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.weather-panel {
+  position: absolute;
+
+  top: 62px;
+  right: 16px;
+
+  z-index: 11;
+
+  width: 310px;
+
+  max-height: calc(100vh - 80px);
+
+  overflow-y: auto;
+
+  padding: 16px;
+
+  background: rgba(12, 14, 18, 0.97);
+
+  border: 1px solid #383c43;
+
+  border-radius: 3px;
+
+  color: #f4f4f4;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(255, 30, 30, 0.08);
+
+  backdrop-filter: blur(8px);
+}
+
+
+/* Weather panel header. */
+.weather-panel-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid #292c31;
+}
+
+
+/* Red uppercase label. */
+.weather-eyebrow {
+  margin: 0 0 5px;
+
+  color: #ff2b2b;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+}
+
+
+.weather-panel-header h2 {
+  margin: 0;
+
+  font-size: 17px;
+
+  text-transform: uppercase;
+}
+
+
+/* Weather symbol. */
+.weather-icon {
+  font-size: 32px;
+
+  line-height: 1;
+
+  color: #ffd23f;
+
+  text-shadow:
+    0 0 12px rgba(255, 210, 63, 0.4);
+}
+
+
+/*TEMPERATURE*/
+.weather-temperature {
+  display: flex;
+
+  align-items: baseline;
+
+  gap: 10px;
+
+  padding: 15px 0;
+}
+
+
+.weather-temperature strong {
+  font-size: 32px;
+}
+
+
+.weather-temperature span {
+  color: #858b95;
+
+  font-size: 11px;
+}
+
+
+/*WEATHER DETAILS*/
+.weather-details {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 8px;
+}
+
+
+.weather-details div {
+  padding: 9px;
+
+  background: #15171b;
+
+  border: 1px solid #292c31;
+}
+
+
+.weather-details span {
+  display: block;
+
+  color: #6f747d;
+
+  font-size: 9px;
+
+  text-transform: uppercase;
+}
+
+
+.weather-details strong {
+  display: block;
+
+  margin-top: 4px;
+
+  font-size: 12px;
+}
+
+
+/*DRIVING RECOMMENDATION*/
+.weather-recommendation {
+  margin-top: 14px;
+
+  padding: 12px;
+
+  border-left: 3px solid #ff2929;
+
+  background: rgba(255, 30, 30, 0.05);
+}
+
+
+.recommendation-label {
+  margin: 0 0 6px;
+
+  color: #ff2929;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+
+.weather-recommendation > strong {
+  display: block;
+
+  font-size: 12px;
+
+  text-transform: uppercase;
+}
+
+
+.weather-recommendation p {
+  margin: 6px 0 0;
+
+  color: #8b9099;
+
+  font-size: 10px;
+
+  line-height: 1.5;
+}
+
+
+.weather-recommendation .recommended-tire {
+  color: #ffffff;
+
+  font-weight: 800;
+
+  text-transform: uppercase;
+}
+
+
+.recommended-tire-warning {
+  color: #ffb347 !important;
+
+  font-weight: 700;
+}
+
+
+/*CHANGE SPECS BUTTON*/
+.weather-spec-button {
+  width: 100%;
+
+  margin-top: 12px;
+
+  padding: 11px;
+
+  border: 1px solid #ff2929;
+
+  background: #ff2929;
+
+  color: #ffffff;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+}
+
+
+.weather-spec-button:hover {
+  background: #ff4141;
+
+  box-shadow:
+    0 0 15px rgba(255, 30, 30, 0.25);
+}
+
+
+.weather-back-button {
+  background: transparent;
+
+  color: #ff3a3a;
+}
+
+
+.weather-back-button:hover {
+  background: #ff2929;
+
+  color: white;
+}
+
+
+/* Mobile layout. */
+@media (max-width: 600px) {
+
+  .weather-panel {
+    top: 60px;
+
+    right: 10px;
+    left: 10px;
+
+    width: auto;
+  }
+
+}
+
+
+.race-tire-error {
+  position: absolute;
+
+  top: 16px;
+  right: 340px;
+
+  z-index: 12;
+
+  padding: 9px 12px;
+
+  background: rgba(12, 14, 18, 0.96);
+
+  border: 1px solid #ff2929;
+
+  color: #ff6b6b;
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+/* Explanation of the recommended tire's gameplay benefit. */
+.weather-recommendation .recommended-tire-benefit {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid #383034;
+  color: #a0a5ae;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.recommended-tire-benefit strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+/* Compact tire benefit styling inside the Weather panel. */
+.weather-panel .selected-tire-benefit {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #353940;
+  border-left: 3px solid #ff2929;
+  background: #15171b;
+}
+
+.weather-panel .selected-tire-benefit p {
+  color: #a0a5ae;
+  font-size: 10px;
+  line-height: 1.5;
+}

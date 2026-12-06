@@ -1,0 +1,712 @@
+.lobby-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--asphalt-deep);
+}
+
+.lobby-panel {
+  width: min(780px, 100%);
+  padding: 32px;
+  border: 1px solid #4a4e57;
+  border-top: 4px solid var(--signal);
+  background: #0f1115;
+  box-shadow: var(--shadow);
+}
+
+.lobby-header {
+  margin-bottom: 28px;
+}
+
+.lobby-kicker {
+  color: var(--signal);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.lobby-header h1 {
+  margin-top: 10px;
+  font-size: clamp(24px, 4vw, 34px);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.lobby-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lobby-title-row h1 {
+  min-width: 0;
+}
+
+.lobby-open-create-button {
+  min-height: 42px;
+  flex: 0 0 auto;
+  padding: 0 14px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.lobby-subtitle {
+  margin-top: 12px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.lobby-form {
+  display: grid;
+  gap: 22px;
+}
+
+.lobby-list-section,
+.lobby-join-form {
+  padding-top: 20px;
+  border-top: 1px solid #33363c;
+}
+
+.lobby-list-section h2,
+.lobby-join-form h2 {
+  color: var(--text-h);
+  font-family: var(--display);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.lobby-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.lobby-refresh-button {
+  padding: 6px 10px;
+  border: 1px solid #383c43;
+  background: #202227;
+  color: var(--text-h);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.lobby-refresh-button:hover {
+  border-color: var(--signal);
+}
+
+.lobby-browser-list {
+  display: grid;
+  gap: 8px;
+  max-height: 270px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.lobby-browser-item {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid #33363c;
+  background: #15181d;
+}
+
+.lobby-browser-info {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+}
+
+.lobby-browser-info strong {
+  color: var(--text-h);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.lobby-browser-info span {
+  color: var(--text-dim);
+  font-size: 10px;
+}
+
+.lobby-list-privacy {
+  color: var(--signal);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.lobby-list-privacy.is-private {
+  color: var(--gold);
+}
+
+.lobby-join-button {
+  min-width: 62px;
+  min-height: 34px;
+  border: 1px solid var(--signal);
+  background: transparent;
+  color: var(--signal);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.lobby-join-button:hover:not(:disabled) {
+  background: var(--signal);
+  color: #0b0c0e;
+}
+
+.lobby-join-button:disabled,
+.lobby-refresh-button:disabled,
+.lobby-actions button:disabled,
+.lobby-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.lobby-empty-list {
+  padding: 22px 12px;
+  border: 1px dashed #383c43;
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: center;
+}
+
+.lobby-list-section > .lobby-field-hint {
+  display: block;
+  margin-top: 9px;
+}
+
+.lobby-join-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.lobby-modal-backdrop {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.lobby-modal {
+  width: min(560px, 100%);
+  max-height: min(90vh, 720px);
+  padding: 26px;
+  overflow-y: auto;
+  border: 1px solid #4a4e57;
+  border-top: 4px solid var(--signal);
+  background: #0f1115;
+  box-shadow: var(--shadow);
+}
+
+.lobby-modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.lobby-modal-heading h2 {
+  color: var(--text-h);
+  font-family: var(--display);
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.lobby-modal-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #383c43;
+  background: #202227;
+  color: var(--text-h);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.lobby-modal-close:hover {
+  border-color: var(--signal);
+}
+
+.lobby-modal .lobby-form {
+  gap: 20px;
+}
+
+.lobby-back-button {
+  min-height: 42px;
+  margin-top: 22px;
+  padding: 0 18px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.lobby-field {
+  display: grid;
+  gap: 8px;
+  color: var(--text-h);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.lobby-field > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lobby-field > span small,
+.lobby-field-hint {
+  color: var(--text-dim);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.lobby-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid #383c43;
+  border-radius: 0;
+  background: #15181d;
+  color: var(--text-h);
+  font-size: 14px;
+  text-transform: none;
+}
+
+.lobby-field input:focus {
+  border-color: var(--signal);
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.lobby-field input::placeholder {
+  color: var(--text-dim);
+}
+
+.lobby-field-hint {
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.lobby-error {
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.lobby-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.lobby-actions button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #383c43;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.lobby-secondary-button {
+  background: #202227;
+  color: var(--text-h);
+}
+
+.lobby-secondary-button:hover {
+  border-color: #ffffff;
+}
+
+.lobby-primary-button {
+  border-color: var(--signal) !important;
+  background: var(--signal);
+  color: #0b0c0e;
+}
+
+.lobby-primary-button:hover {
+  background: #74f3f5;
+}
+
+.lobby-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid #33363c;
+  border-bottom: 1px solid #33363c;
+}
+
+.lobby-status > div {
+  display: grid;
+  gap: 3px;
+}
+
+.lobby-status-label {
+  color: var(--text-dim);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.lobby-status strong {
+  color: var(--text-h);
+  font-family: var(--display);
+  font-size: 17px;
+}
+
+.lobby-visibility,
+.lobby-host-badge,
+.lobby-empty-badge {
+  color: var(--signal);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.lobby-visibility.is-private {
+  color: var(--gold);
+}
+
+.lobby-player-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.lobby-player {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #33363c;
+  background: #15181d;
+}
+
+.lobby-player-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid #4a4e57;
+  color: var(--text-h);
+  font-family: var(--display);
+  font-size: 13px;
+}
+
+.lobby-player-name {
+  min-width: 0;
+  flex: 1;
+  color: var(--text-h);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.lobby-player-empty {
+  border-style: dashed;
+  background: transparent;
+}
+
+.lobby-player-empty .lobby-player-avatar,
+.lobby-player-empty .lobby-player-name,
+.lobby-empty-badge {
+  color: var(--text-dim);
+}
+
+.lobby-room-note {
+  margin-top: 18px;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.lobby-room .lobby-actions {
+  margin-top: 22px;
+}
+
+@media (max-width: 560px) {
+  .lobby-panel {
+    padding: 22px;
+  }
+
+  .lobby-actions {
+    flex-direction: column-reverse;
+  }
+
+  .lobby-actions button {
+    width: 100%;
+  }
+
+  .lobby-browser-item {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .lobby-browser-info {
+    flex-basis: calc(100% - 1px);
+  }
+
+  .lobby-title-row {
+    align-items: flex-start;
+  }
+
+  .lobby-title-row h1 {
+    font-size: clamp(22px, 6vw, 30px);
+  }
+
+  .lobby-open-create-button {
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 9px;
+  }
+
+  .lobby-modal {
+    padding: 22px;
+  }
+}
+
+/* Optional account reminder shown to guests in multiplayer. */
+.guest-account-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 20px;
+  padding: 14px;
+
+  background: rgba(255, 40, 40, 0.06);
+
+  border: 1px solid #493133;
+  border-left: 3px solid #ff2929;
+
+  color: #f4f4f4;
+}
+
+.guest-account-banner strong {
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.guest-account-banner p {
+  margin: 5px 0 0;
+
+  color: #9297a1;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.guest-account-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.guest-account-actions button {
+  padding: 9px 10px;
+
+  border: 1px solid #ff2929;
+
+  background: #ff2929;
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.guest-account-actions button:last-child {
+  border-color: #41454d;
+
+  background: #202329;
+  color: #d9dce1;
+}
+
+@media (max-width: 600px) {
+  .guest-account-banner {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .guest-account-actions {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* LOBBY COLOR CUSTOMIZATION */
+
+/* Apply the selected color to the active lobby's top border. */
+.lobby-panel.lobby-room {
+  border-top-color: var(--lobby-accent, var(--signal));
+}
+
+/* Use the selected color in important lobby elements. */
+.lobby-room .lobby-kicker,
+.lobby-room .lobby-status strong,
+.lobby-room .lobby-host-badge {
+  color: var(--lobby-accent, var(--signal));
+}
+
+.lobby-room .lobby-primary-button {
+  border-color: var(--lobby-accent, var(--signal)) !important;
+  background: var(--lobby-accent, var(--signal));
+  color: #0b0c0e;
+}
+
+.lobby-room .lobby-primary-button:hover {
+  filter: brightness(1.1);
+  background: var(--lobby-accent, var(--signal));
+}
+
+.lobby-room .lobby-join-button {
+  border-color: var(--lobby-accent, var(--signal));
+  color: var(--lobby-accent, var(--signal));
+}
+
+.lobby-room .lobby-join-button:hover:not(:disabled) {
+  background: var(--lobby-accent, var(--signal));
+  color: #0b0c0e;
+}
+
+.lobby-room .lobby-player-avatar {
+  border-color: var(--lobby-accent, var(--signal));
+}
+
+/* Give the create modal a color preview on its top edge. */
+.lobby-modal {
+  border-top-color: var(--lobby-accent, var(--signal));
+}
+
+/* COLOR SELECTOR */
+
+.lobby-color-field {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.lobby-color-field legend,
+.lobby-color-label {
+  margin-bottom: 10px;
+  color: var(--text-h);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.lobby-color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.lobby-color-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 10px;
+
+  border: 1px solid #383c43;
+  background: #15181d;
+  color: var(--text-h);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.lobby-color-swatch {
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+
+  border-radius: 50%;
+  background: var(--swatch-color);
+}
+
+.lobby-color-option:hover:not(:disabled) {
+  border-color: var(--swatch-color);
+}
+
+.lobby-color-option.is-selected {
+  border-color: var(--swatch-color);
+  background: #22252b;
+  box-shadow: inset 0 0 0 1px var(--swatch-color);
+}
+
+.lobby-color-option:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+/* Controls shown inside the active lobby. */
+.lobby-room-color-settings {
+  display: grid;
+  gap: 10px;
+  margin: -8px 0 22px;
+  padding: 14px;
+
+  border: 1px solid #33363c;
+  background: #15181d;
+}
+
+.lobby-room-color-settings .lobby-color-label {
+  margin-bottom: 0;
+  color: var(--text-dim);
+  font-size: 10px;
+}
+
+/* Show each lobby's selected color in the available-lobbies list. */
+.lobby-browser-item {
+  border-left: 3px solid var(--lobby-accent, var(--signal));
+}
+
+@media (max-width: 560px) {
+  .lobby-color-options {
+    gap: 7px;
+  }
+
+  .lobby-color-option {
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+}

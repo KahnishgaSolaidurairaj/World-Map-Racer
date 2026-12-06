@@ -1,0 +1,137 @@
+/*MODE SELECT MODAL*/
+/* Shown after the player presses SAVE & START DRIVING. */
+.mode-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.mode-modal {
+  width: min(560px, 100%);
+  padding: 26px;
+  border: 1px solid #4a4e57;
+  border-top: 4px solid #ff2b2b;
+  background: #0f1115;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+}
+
+.mode-modal-kicker {
+  color: #ff2b2b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.mode-modal h2 {
+  margin-top: 8px;
+  font-size: 25px;
+  text-transform: uppercase;
+}
+
+.mode-modal-subtitle {
+  margin-top: 10px;
+  color: #8e939d;
+  font-size: 13px;
+}
+
+/* The two pathway cards sit side by side. */
+.mode-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.mode-option {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 16px;
+  border: 1px solid #33363c;
+  background: #15181d;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mode-option:hover {
+  border-color: #6d727b;
+  background: #1b1f25;
+}
+
+/* Highlight whichever pathway the player has moved to. */
+.mode-option.is-selected {
+  border-color: #ff2b2b;
+  box-shadow: 0 0 18px rgba(255, 30, 30, 0.2);
+}
+
+.mode-option-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.mode-option strong {
+  color: #f2f5ff;
+  font-family: var(--display);
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.mode-option span {
+  color: #8e939d;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Small tag describing what the pathway pays out. */
+.mode-option-tag {
+  margin-top: 4px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.mode-option-tag.race-tag {
+  color: #ff5a4a;
+}
+
+.mode-option-tag.roam-tag {
+  color: var(--gold);
+}
+
+.mode-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+.mode-cancel-button {
+  min-height: 42px;
+  padding: 0 20px;
+  border: 1px solid #383c43;
+  background: #202227;
+  color: #f4f4f4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mode-cancel-button:hover {
+  border-color: #ffffff;
+}
+
+/*SMALLER SCREENS*/
+@media (max-width: 560px) {
+  .mode-options {
+    grid-template-columns: 1fr;
+  }
+}

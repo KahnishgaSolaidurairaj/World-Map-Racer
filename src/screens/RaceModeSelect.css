@@ -1,0 +1,129 @@
+
+.race-mode-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--asphalt-deep);
+}
+
+.race-mode-panel {
+  width: min(760px, 100%);
+  padding: 32px;
+  border: 1px solid #4a4e57;
+  border-top: 4px solid var(--racing-red-hot);
+  background: #0f1115;
+  box-shadow: var(--shadow);
+}
+
+.race-mode-kicker {
+  color: var(--racing-red-hot);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.race-mode-panel h1 {
+  margin-top: 10px;
+  font-size: clamp(24px, 4vw, 34px);
+  text-transform: uppercase;
+}
+
+.race-mode-subtitle {
+  margin-top: 12px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.race-mode-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.race-mode-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 220px;
+  padding: 22px;
+  border: 1px solid #33363c;
+  background: #15181d;
+  color: var(--text);
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.race-mode-option:hover {
+  border-color: var(--racing-red-hot);
+  background: #1b1f25;
+}
+
+.race-mode-option:focus-visible,
+.race-mode-back:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.race-mode-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.race-mode-option strong {
+  color: var(--text-h);
+  font-family: var(--display);
+  font-size: 17px;
+  text-transform: uppercase;
+}
+
+.race-mode-option > span:not(.race-mode-icon):not(.race-mode-tag) {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.race-mode-tag {
+  margin-top: auto;
+  color: var(--racing-red-hot);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.race-mode-tag.multiplayer-tag {
+  color: var(--signal);
+}
+
+.race-mode-back {
+  min-height: 42px;
+  margin-top: 24px;
+  padding: 0 18px;
+  border: 1px solid #383c43;
+  background: #202227;
+  color: var(--text-h);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.race-mode-back:hover {
+  border-color: #ffffff;
+}
+
+@media (max-width: 560px) {
+  .race-mode-panel {
+    padding: 22px;
+  }
+
+  .race-mode-options {
+    grid-template-columns: 1fr;
+  }
+
+  .race-mode-option {
+    min-height: 190px;
+  }
+}

@@ -1,0 +1,1157 @@
+/* PROFILE / GARAGE SCREEN */
+.profile-screen {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  /* Dark background keeping the racing-track backdrop visible. */
+  background: #080a0d;
+  color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* MAIN PROFILE CARD */
+.profile-card {
+  position: relative;
+  z-index: 2;
+  width: min(850px, 100%);
+  background: rgba(15, 17, 21, 0.96);
+  border: 1px solid #34373d;
+  border-radius: 4px;
+  overflow: hidden;
+
+  /* Adding the subtle glow used throughout the game. */
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.65),
+    0 0 20px rgba(255, 30, 30, 0.05);
+}
+
+/* Checkered racing strip across the top of the card. */
+.profile-card .flag-strip {
+  height: 8px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #eeeeee 0px,
+      #eeeeee 10px,
+      #24272c 10px,
+      #24272c 20px
+    );
+}
+
+/* CARD CONTENT */
+.profile-body {
+  padding: 32px 42px 40px;
+}
+
+/* TOP OF PROFILE */
+.profile-top {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.back-link {
+  border: none;
+  background: none;
+  color: #8e939d;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0;
+}
+
+.back-link:hover {
+  color: #ffffff;
+}
+
+.profile-rewards-button {
+  position: relative;
+  border: 1px solid #383c43;
+  border-radius: 2px;
+  padding: 8px 11px;
+  background: #202227;
+  color: #f4f4f4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.profile-rewards-button:hover {
+  border-color: #ffd43b;
+}
+
+.unclaimed-rewards-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #0f1115;
+  border-radius: 50%;
+  background: #ff2b2b;
+  box-shadow: 0 0 8px rgba(255, 43, 43, 0.8);
+}
+
+.profile-settings-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  margin-left: auto;
+  border: 1px solid #383c43;
+  border-radius: 3px;
+  background: #202227;
+  color: #ffd43b;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.profile-settings-button:hover,
+.profile-settings-button[aria-expanded='true'] {
+  border-color: #ffd43b;
+  background: #282b31;
+}
+
+.profile-settings-menu {
+  position: absolute;
+  top: 88px;
+  right: 42px;
+  z-index: 4;
+  width: min(250px, calc(100% - 84px));
+  padding: 18px;
+  border: 1px solid #34373d;
+  border-radius: 4px;
+  background: rgba(15, 17, 21, 0.98);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+}
+
+.profile-settings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.profile-settings-heading h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+}
+
+.profile-settings-close {
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 1px solid #383c43;
+  background: transparent;
+  color: #8e939d;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.profile-settings-close:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.profile-volume-setting {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.profile-volume-setting strong,
+.profile-volume-setting small {
+  display: block;
+}
+
+.profile-volume-setting strong {
+  color: #f4f4f4;
+  font-size: 13px;
+}
+
+.profile-volume-setting small {
+  max-width: 175px;
+  margin-top: 4px;
+  color: #777d87;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.profile-volume-setting output {
+  color: #ffd43b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.profile-volume-slider {
+  width: 100%;
+  margin: 18px 0 22px;
+  accent-color: #ffd43b;
+}
+
+.profile-logout-button {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #ff2b2b;
+  background: rgba(255, 43, 43, 0.1);
+  color: #ff6b6b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.logout-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.logout-modal {
+  width: min(390px, 100%);
+  padding: 26px;
+  border: 1px solid #4a4e57;
+  border-top: 4px solid #ff2b2b;
+  background: #0f1115;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+}
+
+.logout-modal-kicker {
+  color: #ff2b2b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.logout-modal h2 {
+  margin-top: 8px;
+  font-size: 25px;
+  text-transform: uppercase;
+}
+
+.logout-modal > p:not(.logout-modal-kicker) {
+  margin-top: 10px;
+  color: #8e939d;
+  font-size: 13px;
+}
+
+.logout-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.logout-cancel-button,
+.logout-confirm-button {
+  min-height: 42px;
+  border: 1px solid #383c43;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.logout-cancel-button {
+  background: #202227;
+  color: #f4f4f4;
+}
+
+.logout-cancel-button:hover {
+  border-color: #ffffff;
+}
+
+.logout-confirm-button {
+  border-color: #ff2b2b;
+  background: #ff2b2b;
+  color: #ffffff;
+}
+
+.logout-confirm-button:hover {
+  background: #ff4545;
+}
+
+.profile-logout-button:hover {
+  background: rgba(255, 43, 43, 0.2);
+}
+
+/* Small SpeedBucks display in the top-right corner. */
+.speedbucks-display {
+  color: #f4f4f4;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Dollar sign used for SpeedBucks. */
+.bucks-symbol {
+  color: #ffd43b;
+  font-size: 17px;
+  font-weight: 900;
+  margin-right: 7px;
+  text-shadow:
+    0 0 10px rgba(255, 212, 59, 0.6);
+}
+
+/* HEADING */
+.profile-heading {
+  margin-bottom: 30px;
+}
+
+.profile-heading .eyebrow {
+  margin: 0 0 8px;
+  color: #ff2b2b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.profile-heading h1 {
+  margin: 0;
+  font-size: 36px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.profile-heading > p:last-child {
+  margin-top: 8px;
+  color: #858b95;
+  font-size: 13px;
+}
+
+/* GENERAL SECTIONS */
+.profile-section {
+  border-top: 1px solid #292c31;
+  padding: 24px 0;
+}
+
+.profile-section h2 {
+  margin: 0 0 15px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-label {
+  margin: 0 0 12px;
+  color: #777d87;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.section-description {
+  margin: -8px 0 18px;
+  color: #6f747d;
+  font-size: 12px;
+}
+
+/* NAME EDITOR */
+.name-editor {
+  display: flex;
+  gap: 10px;
+}
+
+.name-editor input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #383c43;
+  border-radius: 2px;
+  background: #202227;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.name-editor input:focus {
+  border-color: #ff2929;
+  box-shadow:
+    0 0 8px rgba(255, 30, 30, 0.2);
+}
+
+.small-action-button {
+  min-width: 90px;
+  border: none;
+  background: #ff1d1d;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.small-action-button:hover {
+  background: #ff3636;
+}
+
+/* SPEEDBUCKS */
+.bucks-panel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: #111317;
+  border: 1px solid #292c31;
+}
+
+/* Large dollar-sign icon. */
+.large-bucks-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  color: #ffd43b;
+  border: 2px solid #ffd43b;
+  font-size: 25px;
+  font-weight: 900;
+  text-shadow:
+    0 0 10px rgba(255, 212, 59, 0.65);
+  box-shadow:
+    0 0 12px rgba(255, 212, 59, 0.35);
+}
+
+.bucks-panel strong {
+  display: block;
+  font-size: 24px;
+}
+
+.bucks-panel span:last-child {
+  color: #777d87;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+/* CAR CUSTOMIZATION */
+/* Putting the car preview next to the color choices.
+   The preview updates whenever carColor or selectedTire changes in ProfileScreen.jsx.*/
+.car-customization {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+/* CSS CAR PREVIEW */
+.car-preview-panel {
+  min-height: 190px;
+  padding: 18px;
+  background:
+    linear-gradient(
+      135deg,
+      #101216,
+      #0a0c0f
+    );
+  border: 1px solid #292c31;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Small label above the car. */
+.preview-label {
+  margin: 0 0 8px;
+  color: #777d87;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/*Main CSS car. Using the selected class (car-red, car-blue, or car-green) to control the car body color.*/
+.car-preview {
+  position: relative;
+  width: 270px;
+  height: 105px;
+  margin: 18px auto 8px;
+}
+
+/* Main body of the car. */
+.car-body {
+  position: absolute;
+  left: 25px;
+  bottom: 24px;
+  width: 220px;
+  height: 48px;
+  border-radius: 13px 18px 8px 8px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  z-index: 2;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Red car body. */
+.car-red .car-body {
+  background: #e21b1b;
+  box-shadow:
+    0 0 18px rgba(226, 27, 27, 0.3);
+}
+
+/* Blue car body. */
+.car-blue .car-body {
+  background: #2878e8;
+  box-shadow:
+    0 0 18px rgba(40, 120, 232, 0.3);
+}
+
+/* Green car body. */
+.car-green .car-body {
+  background: #20a85a;
+  box-shadow:
+    0 0 18px rgba(32, 168, 90, 0.3);
+}
+
+/* Purple car body. */
+.car-purple .car-body {
+  background: #A477F5;
+  box-shadow:
+    0 0 18px rgba(164, 119, 245, 0.3);
+}
+
+/* Raised roof/windshield portion of the car. */
+.car-roof {
+  position: absolute;
+  left: 78px;
+  bottom: 65px;
+  width: 100px;
+  height: 32px;
+  border-radius: 25px 25px 3px 3px;
+  background: #25282d;
+  border: 2px solid #62666d;
+  z-index: 3;
+}
+
+/* Windshield area. */
+.car-window {
+  position: absolute;
+  left: 12px;
+  top: 7px;
+  width: 72px;
+  height: 18px;
+  border-radius: 12px 12px 2px 2px;
+  background:
+    linear-gradient(
+      135deg,
+      #7f8b98,
+      #1a1e23
+    );
+
+  border: 1px solid #a0a5ac;
+}
+
+/* Front bumper. */
+.car-front {
+  position: absolute;
+  right: 8px;
+  bottom: 28px;
+  width: 20px;
+  height: 22px;
+  background: #24272c;
+  border-radius: 0 5px 5px 0;
+  z-index: 3;
+}
+
+/*CAR WHEELS*/
+/*These wheels are CSS-made instead of using an image, letting us change the wheel appearance when a player selects a different tire.*/
+.preview-wheel {
+  position: absolute;
+  bottom: -17px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #090a0c;
+  border: 5px solid #050607;
+  outline: 2px solid #777b82;
+  z-index: 5;
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Front and rear wheel positions. */
+.wheel-front {
+  left: 40px;
+}
+
+.wheel-rear {
+  right: 40px;
+}
+
+/* Center of every wheel. */
+.preview-wheel-center {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #7b8088;
+  border: 2px solid #22252a;
+}
+
+/* SOFT TIRE: Smooth-looking performance tire. */
+.wheel-soft {
+  box-shadow:
+    inset 0 0 0 4px #15171a;
+}
+
+/* WET TIRE: diagonal grooves/tread. */
+.wheel-wet {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      #111317 0px,
+      #111317 4px,
+      #6d7279 4px,
+      #6d7279 6px
+    );
+
+  border-color: #797f87;
+}
+
+/* MEDIUM TIRE: evenly spaced vertical tread lines. */
+.wheel-medium {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #111317 0px,
+      #111317 5px,
+      #636870 5px,
+      #636870 7px
+    );
+}
+
+/* HARD TIRE: blockier tread sections. */
+.wheel-hard {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #0b0c0f 0px,
+      #0b0c0f 6px,
+      #777c83 6px,
+      #777c83 10px
+    );
+}
+
+/* Text below the car showing the current selections. */
+.preview-status {
+  margin: 5px 0 0;
+  color: #868b94;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/*CAR COLOR SELECTION*/
+.color-selection {
+  padding: 10px 0;
+}
+
+
+
+.car-colors {
+  display: grid;
+  grid-template-columns: repeat(4, 54px);
+  gap: 18px;
+}
+
+/*These circles are just the color choices.*/
+.car-color-option {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid #5a5d63;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 23px;
+  font-weight: 900;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Red color option. */
+.car-color-option.red {
+  background: #e21b1b;
+}
+
+/* Blue color option. */
+.car-color-option.blue {
+  background: #2878e8;
+}
+
+/* Green color option. */
+.car-color-option.green {
+  background: #20a85a;
+}
+
+/* Purple color option. */
+.car-color-option.purple {
+  background: #A477F5;
+}
+
+.car-color-option:hover {
+  transform: scale(1.08);
+}
+
+/* Selected color gets a bright ring. */
+.car-color-option.selected {
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.12),
+    0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+
+.color-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 54px);
+  gap: 18px;
+  justify-items: center;
+
+  margin-top: 10px;
+  color: #70757e;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+/*TIRES*/
+.section-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Four separate tire choices. */
+.tires-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Tire buttons have a different shape/layout to represent actual tires.*/
+.tire-option {
+  position: relative;
+  min-height: 165px;
+  padding: 12px 8px;
+  background: #111317;
+  border: 1px solid #353940;
+  color: #d9dce1;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.tire-option:hover:not(:disabled) {
+  border-color: #777d87;
+  background: #17191e;
+  transform: translateY(-2px);
+}
+
+/* Highlight the selected tire with the racing-red accent. */
+.tire-option.selected {
+  border-color: #ff2929;
+  box-shadow:
+    inset 0 0 0 1px #ff2929,
+    0 0 14px rgba(255, 30, 30, 0.12);
+}
+
+/* Locked tires are darker and cannot be clicked. */
+.tire-option.locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Check mark above the selected tire. */
+.tire-check {
+  height: 18px;
+  color: #ff2929;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+/*TIRE VISUALS*/
+/* All tire icons begin as a black tire.
+   The individual tire classes below add different tread patterns so the four choices look different.*/
+.tire-visual {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #08090b;
+  border: 7px solid #111317;
+  outline: 2px solid #6d7279;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Silver center of the tire. */
+.tire-rim {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #70757d;
+  border: 3px solid #2b2e33;
+  position: relative;
+  z-index: 3;
+}
+
+/*WET TIRE*/
+.tire-option.tire-wet .tire-visual {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      #101216 0px,
+      #101216 5px,
+      #727780 5px,
+      #727780 7px
+    );
+}
+
+/*SOFT TIRE*/
+.tire-option.tire-soft .tire-visual {
+  background:
+    radial-gradient(
+      circle,
+      #101216 0px,
+      #101216 9px,
+      #30343a 10px,
+      #101216 17px
+    );
+}
+
+/*MEDIUM TIRE*/
+.tire-option.tire-medium .tire-visual {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #111317 0px,
+      #111317 6px,
+      #666b73 6px,
+      #666b73 9px
+    );
+}
+
+/*HARD TIRE*/
+.tire-option.tire-hard .tire-visual {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #0b0c0f 0px,
+      #0b0c0f 7px,
+      #737880 7px,
+      #737880 11px
+    );
+}
+
+/* Tire name under the illustration. */
+.tire-name {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* Description of each tire's gameplay benefit. */
+.tire-description {
+  display: block;
+  max-width: 100%;
+  color: #9297a1;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+}
+
+/* Locked-tire symbol. */
+.lock-label {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 10px;
+}
+
+/*BUY TIRES BUTTON*/
+.buy-tires-button {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border: 1px solid #ff2929;
+  background: transparent;
+  color: #ff3a3a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.buy-tires-button:hover {
+  background: #ff2929;
+  color: white;
+  box-shadow:
+    0 0 15px rgba(255, 30, 30, 0.25);
+}
+
+/*TIRE STORE*/
+.tire-store {
+  margin-top: 15px;
+  border: 1px solid #33363c;
+  background: #0d0f12;
+}
+
+.store-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background: #17191d;
+  color: #858b95;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.store-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 15px;
+  border-top: 1px solid #292c31;
+}
+
+.store-item strong {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.store-item span {
+  display: block;
+  margin-top: 3px;
+  color: #737983;
+  font-size: 10px;
+}
+
+.store-buy-button {
+  min-width: 75px;
+  padding: 8px 10px;
+  border: 1px solid #ff2929;
+  background: #ff2929;
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.store-buy-button:hover:not(:disabled) {
+  background: #ff4545;
+}
+
+.store-buy-button:disabled {
+  border-color: #42454b;
+  background: #25282d;
+  color: #6f747d;
+  cursor: not-allowed;
+}
+
+/*SAVE / START DRIVING BUTTON*/
+.drive-button {
+  width: 100%;
+  height: 50px;
+  margin-top: 25px;
+  border: none;
+  background: #ff1d1d;
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow:
+    0 0 18px rgba(255, 30, 30, 0.2);
+}
+
+.drive-button:hover {
+  background: #ff3636;
+  box-shadow:
+    0 0 25px rgba(255, 30, 30, 0.35);
+}
+
+  /*SMALLER SCREENS*/
+@media (max-width: 700px) {
+
+  .profile-body {
+    padding: 25px 20px 30px;
+  }
+
+  .profile-heading h1 {
+    font-size: 28px;
+  }
+
+  /* Put the car preview above the color choices. */
+  .car-customization {
+    grid-template-columns: 1fr;
+  }
+
+  .tires-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-title-row {
+    flex-direction: column;
+  }
+
+  .buy-tires-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 450px) {
+
+  .profile-screen {
+    padding: 20px 10px;
+  }
+
+  .profile-body {
+    padding: 22px 15px 28px;
+  }
+
+  .car-preview {
+    transform: scale(0.85);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .name-editor {
+    flex-direction: column;
+  }
+
+  .small-action-button {
+    height: 42px;
+  }
+}
+
+/* COMPACT TIRE SELECTOR:
+   Used when tire choices are displayed inside the weather popup on the race screen. */
+.tire-selector-compact {
+  border-top: 1px solid #292c31;
+
+  margin-top: 12px;
+
+  padding: 12px 0 0;
+}
+
+
+/* Make the tire cards smaller inside the weather popup. */
+.tire-selector-compact .tires-grid {
+  gap: 6px;
+}
+
+
+.tire-selector-compact .tire-option {
+  min-height: 95px;
+
+  padding: 8px 5px;
+}
+
+
+.tire-selector-compact .tire-visual {
+  width: 38px;
+  height: 38px;
+
+  border-width: 5px;
+}
+
+
+/* The tire store should fit inside the weather popup. */
+.tire-selector-compact .tire-store {
+  margin-top: 10px;
+}
+
+
+/* Smaller store text inside the popup. */
+.tire-selector-compact .store-item {
+  padding: 10px;
+}
+
+
+.tire-selector-compact .store-item strong {
+  font-size: 10px;
+}
+
+
+.tire-selector-compact .store-item span {
+  font-size: 9px;
+}
+
+/* Selected tire benefit shown in the compact Weather panel. */
+.selected-tire-benefit {
+  margin-top: 12px;
+  padding: 11px;
+  border: 1px solid #353940;
+  border-left: 3px solid #ff2929;
+  background: #15171b;
+}
+
+.selected-tire-benefit-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #ff6b6b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.selected-tire-benefit strong {
+  color: #ffffff;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.selected-tire-benefit p {
+  margin: 5px 0 0;
+  color: #9297a1;
+  font-size: 10px;
+  line-height: 1.5;
+}
